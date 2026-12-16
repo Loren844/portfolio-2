@@ -14,7 +14,7 @@ export const SECTION_IDS = ["home", "about", "experience", "projects", "skills",
 export const DESIGNATORS = ["J1", "U1", "U2–U4", "D1–D8", "C1–C5", "Y1", "ANT1"];
 
 export const LINKS = {
-  mail: "contact@lorenzo-baladier.fr",
+  mail: "lobaladier@gmail.com",
   linkedin: "https://www.linkedin.com/in/lorenzo-baladier/",
   github: "https://github.com/Loren844",
   site: "https://lorenzo-baladier.fr",
