@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { BOARD, rng } from "./layout.js";
 import { box, place, standard } from "./materials.js";
+import { PALETTE as P } from "../theme.js";
 
 const { width: W, depth: D } = BOARD;
 
@@ -27,11 +28,11 @@ export function createBoard(renderer, parent, materials, labels) {
     const random = rng(7);
     const t = labels();
 
-    g.fillStyle = "#2a1856";
+    g.fillStyle = P.mask;
     g.fillRect(0, 0, canvas.width, canvas.height);
 
     // Plan de masse hachuré
-    g.strokeStyle = "rgba(75,47,143,.28)";
+    g.strokeStyle = P.hatch;
     g.lineWidth = 1.5;
     for (let i = -canvas.height; i < canvas.width; i += 18) {
       g.beginPath();
@@ -49,7 +50,7 @@ export function createBoard(renderer, parent, materials, labels) {
     for (let i = 0; i < 120; i++) {
       let x = Math.round((random() - 0.5) * (W - 4));
       let z = Math.round((random() - 0.5) * (D - 4));
-      g.strokeStyle = "#4b2f8f";
+      g.strokeStyle = P.copper;
       g.lineWidth = 3 + random() * 3;
       g.beginPath();
       g.moveTo(px(x), pz(z));
@@ -77,20 +78,20 @@ export function createBoard(renderer, parent, materials, labels) {
       g.fill();
     };
     for (const [x, z] of vias) {
-      disc(px(x), pz(z), 7, "#c79a45");
-      disc(px(x), pz(z), 3, "#150b2e");
+      disc(px(x), pz(z), 7, P.via);
+      disc(px(x), pz(z), 3, P.viaHole);
     }
 
     // Trous de fixation
     for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
       const x = px(sx * (W / 2 - 1.8));
       const z = pz(sz * (D / 2 - 1.8));
-      disc(x, z, 40, "#d8ab4f");
-      disc(x, z, 22, "#0b0618");
+      disc(x, z, 40, P.mountRing);
+      disc(x, z, 22, P.mountHole);
     }
 
     // Sérigraphie : contours des empreintes, repères et noms des sections
-    g.strokeStyle = g.fillStyle = "#f4efe4";
+    g.strokeStyle = g.fillStyle = P.silk;
     g.lineWidth = 4;
     const outline = (x, z, w, d) => g.strokeRect(px(x - w / 2), pz(z - d / 2), w * scale, d * scale);
     outline(-11, 0, 7.6, 7.6);
@@ -99,13 +100,13 @@ export function createBoard(renderer, parent, materials, labels) {
     outline(10.3, 2, 10, 4.2);
     outline(-3.5, 7, 7.4, 2.6);
 
-    const mono = (size) => `600 ${size}px 'Martian Mono',monospace`;
+    const mono = (size) => `600 ${size}px ${P.silkMono}`;
     const label = (designator, name, x, z, align = "left") => {
       g.textAlign = align;
       g.font = mono(34);
       g.fillText(designator, px(x), pz(z));
       const offset = g.measureText(designator).width + 18;
-      g.font = "600 44px 'Instrument Sans',sans-serif";
+      g.font = `700 44px ${P.silkSans}`;
       g.fillText(name, px(x) + (align === "right" ? -offset : offset), pz(z));
     };
     label("U1", t.nav[1], -14.8, 5.4);
@@ -126,8 +127,8 @@ export function createBoard(renderer, parent, materials, labels) {
   // Les polices web arrivent après le premier dessin : on redessine la sérigraphie avec.
   document.fonts?.ready.then(redraw);
 
-  place(box(W, 0.8, D, standard(0x2b1a55, { roughness: 0.6 })), parent, 0, -0.41, 0).castShadow = false;
-  place(box(W + 0.02, 0.06, D + 0.02, materials.gold), parent, 0, -0.45, 0, false);
+  place(box(W, 0.8, D, standard(P.maskEdge, { roughness: 0.6 })), parent, 0, -0.41, 0).castShadow = false;
+  place(box(W + 0.02, 0.06, D + 0.02, materials.metal), parent, 0, -0.45, 0, false);
 
   const top = new THREE.Mesh(
     new THREE.PlaneGeometry(W, D),

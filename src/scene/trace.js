@@ -1,8 +1,9 @@
 import * as THREE from "three";
 import { STOP_WAYPOINT, WAYPOINTS } from "./layout.js";
+import { PALETTE } from "../theme.js";
 
 /**
- * La piste dorée qui relie tous les composants, et le signal qui la parcourt.
+ * La piste qui relie tous les composants, et le signal qui la parcourt.
  * Chaque segment existe en double : une version éteinte, et une version lumineuse
  * dont la longueur suit la progression du signal.
  */
@@ -10,9 +11,9 @@ export function createTrace(parent, materials) {
   const geometry = new THREE.BoxGeometry(1, 0.05, 0.36);
   geometry.translate(0.5, 0, 0); // origine au début du segment : il suffit de l'étirer en x
   const litMaterial = new THREE.MeshStandardMaterial({
-    color: 0xf5b942,
-    emissive: 0xe08a10,
-    emissiveIntensity: 0.9,
+    color: PALETTE.signal,
+    emissive: PALETTE.signal,
+    emissiveIntensity: PALETTE.signalEmissive,
     roughness: 0.45,
   });
   const joint = new THREE.CylinderGeometry(0.18, 0.18, 0.05, 12);
@@ -28,7 +29,7 @@ export function createTrace(parent, materials) {
     const length = Math.hypot(dx, dz);
     const angle = Math.atan2(-dz, dx);
 
-    const base = new THREE.Mesh(geometry, materials.gold);
+    const base = new THREE.Mesh(geometry, materials.metal);
     base.position.set(a[0], 0.03, a[1]);
     base.rotation.y = angle;
     base.scale.x = length;
@@ -39,7 +40,7 @@ export function createTrace(parent, materials) {
     lit.rotation.y = angle;
     lit.visible = false;
 
-    const corner = new THREE.Mesh(joint, materials.gold);
+    const corner = new THREE.Mesh(joint, materials.metal);
     corner.position.set(b[0], 0.03, b[1]);
 
     parent.add(base, lit, corner);
@@ -51,9 +52,9 @@ export function createTrace(parent, materials) {
   // Le signal : une bille lumineuse qui éclaire la carte autour d'elle
   const pulse = new THREE.Mesh(
     new THREE.SphereGeometry(0.24, 20, 14),
-    new THREE.MeshBasicMaterial({ color: 0xffd98a }),
+    new THREE.MeshBasicMaterial({ color: PALETTE.pulse }),
   );
-  const glow = new THREE.PointLight(0xffc95e, 18, 11, 2);
+  const glow = new THREE.PointLight(PALETTE.signalGlow, 18, 11, 2);
   pulse.add(glow);
   parent.add(pulse);
 

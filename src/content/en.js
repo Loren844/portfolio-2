@@ -1,8 +1,13 @@
 // English content.
 export default {
   nav: ["Home", "About", "Experience", "Projects", "Skills", "Education", "Contact"],
-  role: "Embedded software engineer.",
-  goal: "Looking for a full-time role in the Paris region from September 2027.",
+  kicker: "J1 · Signal in",
+  // Spec sheet on the home screen: [label, value]
+  specs: [
+    ["Role", "Embedded software engineer"],
+    ["Fields", "Software-defined vehicle, robotics"],
+    ["Looking for", "Full-time role in the Paris region, from September 2027"],
+  ],
   cv: "View my CV",
   start: "Follow the signal",
   hint: "Scroll down, or click a component on the board.",

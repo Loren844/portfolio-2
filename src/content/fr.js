@@ -1,8 +1,13 @@
 // Contenu en français.
 export default {
   nav: ["Accueil", "À propos", "Expériences", "Projets", "Compétences", "Formation", "Contact"],
-  role: "Ingénieur logiciel embarqué.",
-  goal: "Je recherche un CDI en région parisienne à partir de septembre 2027.",
+  kicker: "J1 · Entrée du signal",
+  // Fiche signalétique de l'accueil : [libellé, valeur]
+  specs: [
+    ["Poste", "Ingénieur logiciel embarqué"],
+    ["Domaines", "Véhicule défini par logiciel, robotique"],
+    ["Recherche", "CDI en région parisienne, dès septembre 2027"],
+  ],
   cv: "Voir mon CV",
   start: "Suivre le signal",
   hint: "Faites défiler la page, ou cliquez sur un composant de la carte.",

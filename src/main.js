@@ -1,9 +1,11 @@
+import { THEMES, THEME_ID } from "./theme.js";
 import "./styles/index.css";
 import { getLang, onLangChange, setLang, t } from "./i18n.js";
 import { renderSections } from "./ui/sections.js";
 import { goTo, markNav, travel, reduceMotion } from "./ui/tour.js";
 import { focusComponent, renderFreeUi } from "./ui/freeDock.js";
 import { createScene } from "./scene/index.js";
+import { drawLink } from "./ui/link.js";
 
 let free = false;
 let scene = null;
@@ -35,11 +37,22 @@ scene = createScene({
   onNavigate: goTo,
   // Clic sur un composant en vue libre : on affiche sa fiche.
   onFocus: (target) => focusComponent(target, t()),
+  // Composant survolé sur la carte : son élément s'allume dans le panneau.
+  onHover: (key) =>
+    document.querySelectorAll("[data-hl]").forEach((el) => el.classList.toggle("hot", el.dataset.hl === key)),
+  onLink: drawLink,
 });
+
+// Sélecteur de direction artistique (aperçu des thèmes)
+const switcher = document.getElementById("theme-switch");
+switcher.innerHTML = Object.entries(THEMES)
+  .map(([id, { label }]) => `<a href="?theme=${id}" aria-current="${id === THEME_ID}">${label}</a>`)
+  .join("");
 
 if (!scene) {
   document.body.classList.add("no3d");
   document.getElementById("free-toggle").hidden = true;
+  document.getElementById("link").remove();
   document.querySelectorAll("[data-free]").forEach((b) => (b.hidden = true));
 }
 

@@ -1,15 +1,6 @@
 // Géométrie de la carte. Unités : 1 ≈ 1 mm. x vers la droite, z vers le bas vu de dessus.
 export const BOARD = { width: 52, depth: 34 };
 
-export const COLORS = {
-  deep: 0x120a26,
-  gold: 0xe6b450,
-  silk: 0xf4efe4,
-  led: 0x6ff2c4,
-  chip: 0x16131f,
-  silver: 0xc9ccd6,
-};
-
 // Position [x, z] du composant de chaque section (même ordre que SECTION_IDS).
 export const STOPS = [
   [-23, 8], // J1    alimentation   (accueil)

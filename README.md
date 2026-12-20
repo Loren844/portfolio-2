@@ -27,6 +27,8 @@ Deux façons de se déplacer :
 | --- | --- |
 | ![Section Projets, avec les huit LED](docs/projets.jpg) | ![Vue libre, carte entière](docs/vue-libre.jpg) |
 
+Deux directions artistiques sont disponibles, interface et carte 3D comprises : la **fiche technique** (papier, encre, vermillon) et le **cockpit** (vert épargne, étain, ambre). On passe de l'une à l'autre avec le sélecteur en bas à droite, ou avec `?theme=datasheet` / `?theme=cockpit` dans l'adresse ; les couleurs de chaque thème sont dans `src/theme.js` (3D) et `src/styles/tokens.css` (interface).
+
 Le site est disponible en français et en anglais. Sans WebGL, le contenu reste entièrement lisible ; avec l'option système « réduire les animations », la caméra se déplace sans transition.
 
 ## Lancer le projet
@@ -47,6 +49,7 @@ index.html              structure de la page
 src/
   main.js               point d'entrée : relie le contenu, l'interface et la scène
   i18n.js               langue courante
+  theme.js              direction artistique : thème choisi et couleurs de la 3D
   content/              tout le contenu du portfolio
     index.js            liens, compétences, ordre des sections
     fr.js  en.js      textes par langue
@@ -54,6 +57,7 @@ src/
     sections.js         rendu HTML des sections
     tour.js             défilement -> position dans la visite
     freeDock.js         interface de la vue libre
+    link.js             liaison dessinée entre le panneau lu et son composant
   scene/                la carte en 3D (three.js)
     index.js            assemblage, clics, boucle de rendu
     layout.js           dimensions, positions des composants, tracé de la piste
