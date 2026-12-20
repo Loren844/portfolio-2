@@ -75,9 +75,9 @@ Tout est modélisé dans le code : il n'y a ni fichier 3D ni image à charger.
 
 ## Mettre le contenu à jour
 
-- **Un texte** : `src/content/fr.js`, puis la même clé dans `en.js` et `it.js`.
+- **Un texte** : `src/content/fr.js`, puis la même clé dans `en.js`.
 - **Un lien, une compétence** : `src/content/index.js`.
-- **Un projet** : une entrée dans `projects` (les trois langues) et son lien dans `PROJECT_LINKS`. La carte compte huit LED ; pour en changer le nombre, voir la boucle `D1-D8` de `src/scene/components.js`.
+- **Un projet** : une entrée dans `projects` (les deux langues) et son lien dans `PROJECT_LINKS`. La carte compte huit LED ; pour en changer le nombre, voir la boucle `D1-D8` de `src/scene/components.js`.
 - **La disposition de la carte** : `src/scene/layout.js` (positions, tracé de la piste, cadrages de caméra).
 
 ## Déploiement

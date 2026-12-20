@@ -2,12 +2,16 @@
 export default {
   nav: ["Accueil", "À propos", "Expériences", "Projets", "Compétences", "Formation", "Contact"],
   kicker: "J1 · Entrée du signal",
-  // Fiche signalétique de l'accueil : [libellé, valeur]
-  specs: [
-    ["Poste", "Ingénieur logiciel embarqué"],
-    ["Domaines", "Véhicule défini par logiciel, robotique"],
-    ["Recherche", "CDI en région parisienne, dès septembre 2027"],
+  role: "Ingénieur logiciel embarqué",
+  // Relevés de l'accueil : [valeur, légende]
+  stats: [
+    ["4+ ans", "En alternance"],
+    ["C, C++, Rust", "Langages embarqués"],
+    ["FR · IT · EN", "Langues parlées"],
   ],
+  goal: "Recherche un CDI en région parisienne, dès septembre 2027.",
+  contact: "Me contacter",
+  mailSubject: "Contact depuis votre portfolio",
   cv: "Voir mon CV",
   start: "Suivre le signal",
   hint: "Faites défiler la page, ou cliquez sur un composant de la carte.",
@@ -23,7 +27,7 @@ export default {
   about: [
     "Je suis Lorenzo Baladier, élève ingénieur en dernière année à Polytech Nice Sophia (parcours IoT & CPS) et apprenti ingénieur logiciel embarqué & SDV chez Ampere Software Technology (Groupe Renault).",
     "Je travaille sur le véhicule défini par logiciel : bring-up sur Raspberry Pi et Cuttlefish, communication orientée services (SOME/IP, Protobuf), CI/CD et outillage en Rust. Lors d'un stage au Vietnam (DNIIT), j'ai réalisé l'asservissement visuel d'un bras robotique SCARA avec ROS 2, MoveIt 2 et YOLO.",
-    "Langages : Rust, C, C++, Python, Java. Je recherche un CDI à Paris à partir de septembre 2027 dans l'embarqué, l'automobile ou la robotique.",
+    "Langages : Rust, C, C++, Python, Java. Je m'intéresse à l'embarqué, à l'automobile et à la robotique.",
   ],
   experience: [
     {
@@ -75,8 +79,8 @@ export default {
       text: "C#, SOAP/REST, ActiveMQ. Calculateur d'itinéraires orienté services, combinant API de vélos en libre-service et de routage, avec proxy de cache et messagerie asynchrone. Projet d'école.",
     },
     {
-      title: "Portfolio interactif",
-      text: "Un portfolio en forme de terminal, disponible en français et en anglais.",
+      title: "Portfolio en circuit imprimé",
+      text: "JavaScript, three.js, 2026. Ce site : une visite guidée en 3D d'une carte électronique, dont chaque composant est une section.",
     },
     {
       title: "Application mobile Android",
@@ -111,12 +115,10 @@ export default {
     },
   ],
   contactIntro: "Vous pouvez me contacter par les moyens ci-dessous.",
-  contactLabels: ["E-mail", "LinkedIn", "GitHub", "Site"],
-  footer: "Carte dessinée et routée en JavaScript avec three.js.",
+  contactLabels: ["E-mail", "LinkedIn", "GitHub"],
   free: {
     enter: "Vue libre",
-    exit: "Reprendre la visite",
-    hero: "Explorer la carte",
+    exit: "Visite guidée",
     open: "Ouvrir la section",
     reset: "Recentrer",
     zoomIn: "Zoomer",

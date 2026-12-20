@@ -2,12 +2,16 @@
 export default {
   nav: ["Home", "About", "Experience", "Projects", "Skills", "Education", "Contact"],
   kicker: "J1 · Signal in",
-  // Spec sheet on the home screen: [label, value]
-  specs: [
-    ["Role", "Embedded software engineer"],
-    ["Fields", "Software-defined vehicle, robotics"],
-    ["Looking for", "Full-time role in the Paris region, from September 2027"],
+  role: "Embedded software engineer",
+  // Readouts on the home screen: [value, caption]
+  stats: [
+    ["4+ yrs", "Work-study"],
+    ["C, C++, Rust", "Embedded languages"],
+    ["FR · IT · EN", "Spoken languages"],
   ],
+  goal: "Looking for a full-time role in the Paris region, from September 2027.",
+  contact: "Contact me",
+  mailSubject: "Contact from your portfolio",
   cv: "View my CV",
   start: "Follow the signal",
   hint: "Scroll down, or click a component on the board.",
@@ -23,7 +27,7 @@ export default {
   about: [
     "I am Lorenzo Baladier, a final-year engineering student at Polytech Nice Sophia (IoT & CPS track) and an embedded & SDV software engineering apprentice at Ampere Software Technology (Renault Group).",
     "I work on the software-defined vehicle: bring-up on Raspberry Pi and Cuttlefish, service-oriented communication (SOME/IP, Protobuf), CI/CD and Rust tooling. During an internship in Vietnam (DNIIT), I built visual servoing for a SCARA robot arm with ROS 2, MoveIt 2 and YOLO.",
-    "Languages: Rust, C, C++, Python, Java. I am looking for a full-time role in Paris from September 2027 in embedded systems, automotive or robotics.",
+    "Languages: Rust, C, C++, Python, Java. I am drawn to embedded systems, automotive and robotics.",
   ],
   experience: [
     {
@@ -75,8 +79,8 @@ export default {
       text: "C#, SOAP/REST, ActiveMQ. Service-oriented route planner combining bike-sharing and routing APIs, with a caching proxy and asynchronous messaging. School project.",
     },
     {
-      title: "Interactive portfolio",
-      text: "A terminal-style portfolio available in French and English.",
+      title: "Circuit-board portfolio",
+      text: "JavaScript, three.js, 2026. This site: a guided 3D tour of a circuit board, where each component is a section.",
     },
     {
       title: "Android mobile app",
@@ -111,12 +115,10 @@ export default {
     },
   ],
   contactIntro: "You can reach me through any of the following.",
-  contactLabels: ["Email", "LinkedIn", "GitHub", "Website"],
-  footer: "Board drawn and routed in JavaScript with three.js.",
+  contactLabels: ["Email", "LinkedIn", "GitHub"],
   free: {
     enter: "Free view",
-    exit: "Back to the tour",
-    hero: "Explore the board",
+    exit: "Guided tour",
     open: "Open the section",
     reset: "Recenter",
     zoomIn: "Zoom in",

@@ -76,6 +76,7 @@
 main { position: relative; z-index: 2; pointer-events: none; transition: opacity 0.3s; }
 .stop {
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   padding: 6rem clamp(1.25rem, 5vw, 4.5rem) 4rem;
@@ -105,13 +106,20 @@ main { position: relative; z-index: 2; pointer-events: none; transition: opacity
   .nav .nd { display: none; }
 }
 @media (max-width: 820px) {
-  .bar { flex-wrap: wrap; gap: 0.4rem 0.6rem; padding: 0.55rem 0.9rem; }
-  .nav { order: 3; width: 100%; margin: 0; }
+  /* Deux lignes fixes : identité et réglages, puis le menu qui défile. */
+  .bar { flex-wrap: wrap; gap: 0.35rem 0.5rem; padding: 0.5rem 0.85rem 0; }
+  .brand { font-size: 0.95rem; }
+  .nav { order: 3; margin: 0 -0.85rem; padding: 0 0.85rem; width: calc(100% + 1.7rem); }
+  .nav a { font-size: 0.84rem; padding: 0.45rem 0.5rem 0.5rem; }
   .nav .nd { display: inline; }
-  .free-toggle { margin-left: auto; }
+  /* Fondu à droite : on devine que le menu continue. */
+  .nav { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }
+  .free-toggle { margin-left: auto; font-size: 0.76rem; padding: 0.32rem 0.6rem; }
+  .langs button { padding: 0.34rem 0.5rem; }
   /* Sur mobile, le composant reste visible au-dessus du panneau. */
-  .stop { align-items: flex-start; padding: 52vh 1rem 3rem; }
-  .panel { padding: 1.4rem 1.25rem; }
+  .stop { align-items: flex-start; padding: 48vh 0.85rem 2.5rem; padding-top: 48svh; }
+  .panel { padding: 1.2rem 1.1rem; font-size: 0.94rem; }
+  .panel h2 { font-size: 1.85rem; }
 }
 @media (max-width: 480px) {
   /* Sur petit écran, la barre tient sur deux lignes : les réseaux restent dans la section Contact. */
