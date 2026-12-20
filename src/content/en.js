@@ -2,12 +2,16 @@
 export default {
   nav: ["Home", "About", "Experience", "Projects", "Skills", "Education", "Contact"],
   kicker: "J1 · Signal in",
-  // Spec sheet on the home screen: [label, value]
-  specs: [
-    ["Role", "Embedded software engineer"],
-    ["Fields", "Software-defined vehicle, robotics"],
-    ["Looking for", "Full-time role in the Paris region, from September 2027"],
+  role: "Embedded software engineer",
+  // Readouts on the home screen: [value, caption]
+  stats: [
+    ["4+ yrs", "of work-study, at ESI then Ampere (Renault Group)"],
+    ["SDV · ROS 2", "Software-defined vehicle and robotics"],
+    ["FR · IT · EN", "Trilingual, TOEIC 955/990"],
   ],
+  goal: "Looking for a full-time role in the Paris region, from September 2027.",
+  contact: "Contact me",
+  mailSubject: "Contact from your portfolio",
   cv: "View my CV",
   start: "Follow the signal",
   hint: "Scroll down, or click a component on the board.",
@@ -112,11 +116,9 @@ export default {
   ],
   contactIntro: "You can reach me through any of the following.",
   contactLabels: ["Email", "LinkedIn", "GitHub", "Website"],
-  footer: "Board drawn and routed in JavaScript with three.js.",
   free: {
     enter: "Free view",
-    exit: "Back to the tour",
-    hero: "Explore the board",
+    exit: "Guided tour",
     open: "Open the section",
     reset: "Recenter",
     zoomIn: "Zoom in",

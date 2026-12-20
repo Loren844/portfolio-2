@@ -2,12 +2,16 @@
 export default {
   nav: ["Accueil", "À propos", "Expériences", "Projets", "Compétences", "Formation", "Contact"],
   kicker: "J1 · Entrée du signal",
-  // Fiche signalétique de l'accueil : [libellé, valeur]
-  specs: [
-    ["Poste", "Ingénieur logiciel embarqué"],
-    ["Domaines", "Véhicule défini par logiciel, robotique"],
-    ["Recherche", "CDI en région parisienne, dès septembre 2027"],
+  role: "Ingénieur logiciel embarqué",
+  // Relevés de l'accueil : [valeur, légende]
+  stats: [
+    ["4+ ans", "en alternance, chez ESI puis Ampere (Groupe Renault)"],
+    ["SDV · ROS 2", "Véhicule défini par logiciel et robotique"],
+    ["FR · IT · EN", "Trilingue, TOEIC 955/990"],
   ],
+  goal: "Recherche un CDI en région parisienne, dès septembre 2027.",
+  contact: "Me contacter",
+  mailSubject: "Contact depuis votre portfolio",
   cv: "Voir mon CV",
   start: "Suivre le signal",
   hint: "Faites défiler la page, ou cliquez sur un composant de la carte.",
@@ -112,11 +116,9 @@ export default {
   ],
   contactIntro: "Vous pouvez me contacter par les moyens ci-dessous.",
   contactLabels: ["E-mail", "LinkedIn", "GitHub", "Site"],
-  footer: "Carte dessinée et routée en JavaScript avec three.js.",
   free: {
     enter: "Vue libre",
-    exit: "Reprendre la visite",
-    hero: "Explorer la carte",
+    exit: "Visite guidée",
     open: "Ouvrir la section",
     reset: "Recentrer",
     zoomIn: "Zoomer",

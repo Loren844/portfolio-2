@@ -47,7 +47,6 @@ if (!scene) {
   document.body.classList.add("no3d");
   document.getElementById("free-toggle").hidden = true;
   document.getElementById("link").remove();
-  document.querySelectorAll("[data-free]").forEach((b) => (b.hidden = true));
 }
 
 onLangChange(render);
@@ -63,7 +62,6 @@ document.addEventListener("click", (e) => {
   }
   const lang = e.target.closest("[data-lang]");
   if (lang) return setLang(lang.dataset.lang);
-  if (e.target.closest("[data-free]")) return setFree(true);
   if (e.target.closest("#free-toggle")) return setFree(!free);
   if (e.target.closest("#zoom-in")) return scene?.zoom(0.65);
   if (e.target.closest("#zoom-out")) return scene?.zoom(1.5);
