@@ -1,24 +1,25 @@
 import * as THREE from "three";
-import { COLORS } from "./layout.js";
+import { PALETTE } from "../theme.js";
 
 /** Fond, brouillard, éclairage et reflets. */
 export function setupEnvironment(renderer, scene) {
-  scene.background = new THREE.Color(COLORS.deep);
-  scene.fog = new THREE.FogExp2(COLORS.deep, 0.011);
+  const { background, fog, studio: room, hemisphere, sun: sunIntensity } = PALETTE;
+  scene.background = new THREE.Color(background);
+  scene.fog = new THREE.FogExp2(background, fog);
 
   // Petit « studio » rendu une fois en texture d'environnement :
-  // sans lui, l'or et l'étain paraîtraient noirs.
+  // sans lui, l'étain paraîtrait noir.
   const studio = new THREE.Scene();
   studio.add(
     new THREE.Mesh(
       new THREE.SphereGeometry(50, 16, 8),
-      new THREE.MeshBasicMaterial({ color: 0x1d1238, side: THREE.BackSide }),
+      new THREE.MeshBasicMaterial({ color: room.sky, side: THREE.BackSide }),
     ),
   );
   const softboxes = [
-    [0, 30, 0, 40, 0xffffff],
-    [-35, 12, 10, 18, 0xb9a6ff],
-    [30, 10, -25, 16, 0xffe2ad],
+    [0, 30, 0, 40, room.boxes[0]],
+    [-35, 12, 10, 18, room.boxes[1]],
+    [30, 10, -25, 16, room.boxes[2]],
   ];
   for (const [x, y, z, size, color] of softboxes) {
     const panel = new THREE.Mesh(new THREE.BoxGeometry(size, 1, size), new THREE.MeshBasicMaterial({ color }));
@@ -30,11 +31,11 @@ export function setupEnvironment(renderer, scene) {
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(studio, 0.04).texture;
   pmrem.dispose();
-  scene.environmentIntensity = 2.4;
+  scene.environmentIntensity = PALETTE.environment;
 
-  scene.add(new THREE.HemisphereLight(0xcfc4ff, 0x1a0f33, 1.5));
+  scene.add(new THREE.HemisphereLight(...hemisphere));
 
-  const sun = new THREE.DirectionalLight(0xfff1dc, 3.4);
+  const sun = new THREE.DirectionalLight(0xfff1dc, sunIntensity);
   sun.position.set(-18, 34, 16);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);

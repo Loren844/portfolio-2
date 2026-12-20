@@ -31,7 +31,12 @@ export function travel() {
 }
 
 /** Met en évidence, dans le menu, la section en cours de lecture. */
+const progress = document.getElementById("progress");
+
 export function markNav() {
-  const active = Math.round(travel());
+  const t = travel();
+  const active = Math.round(t);
   document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", Number(a.dataset.go) === active));
+  // La barre du haut est une piste : elle se remplit à mesure que le signal avance.
+  progress.style.transform = `scaleX(${(t / (sections.length - 1)).toFixed(4)})`;
 }

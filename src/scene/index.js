@@ -7,6 +7,7 @@ import { createTrace } from "./trace.js";
 import { createComponents } from "./components.js";
 import { tourPose, tourViewShift } from "./tourCamera.js";
 import { createFreeView } from "./freeView.js";
+import { PALETTE } from "../theme.js";
 
 /**
  * Monte la scène 3D et lance la boucle de rendu.
@@ -19,8 +20,11 @@ import { createFreeView } from "./freeView.js";
  * @param {boolean} options.reduceMotion
  * @param {(stop: number) => void} options.onNavigate  clic sur un composant pendant la visite
  * @param {(target: {stop: number, project?: number}) => void} options.onFocus  clic en vue libre
+ * @param {(key: string | null) => void} options.onHover  survol d'un composant qui a un élément dans le contenu
+ * @param {(link: {x: number, y: number, stop: number, key: string | null, weight: number}) => void} options.onLink
+ *        à chaque image : position à l'écran du composant de la section lue, pour y relier son panneau
  */
-export function createScene({ canvas, labels, travel, reduceMotion, onNavigate, onFocus }) {
+export function createScene({ canvas, labels, travel, reduceMotion, onNavigate, onFocus, onHover, onLink }) {
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
@@ -30,7 +34,7 @@ export function createScene({ canvas, labels, travel, reduceMotion, onNavigate, 
   }
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
+  renderer.toneMappingExposure = PALETTE.exposure;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -78,14 +82,28 @@ export function createScene({ canvas, labels, travel, reduceMotion, onNavigate, 
   }
   const describe = (object) => ({ stop: object.userData.stop, project: object.userData.project });
 
+  /** Composant sous le pointeur : il grossit un peu, s'allume, et son élément dans le panneau aussi. */
+  function hover(object) {
+    if (object === hovered) return;
+    const before = hovered?.userData.key;
+    hovered?.scale.setScalar(1);
+    if (before && before !== highlighted) components.highlights[before]?.(false);
+    hovered = object;
+    hovered?.scale.setScalar(1.06);
+    const key = object?.userData.key ?? null;
+    components.highlights[key]?.(true);
+    onHover?.(key);
+  }
+  // Pendant le défilement, la carte bouge sous le pointeur : le survol ne vaut plus.
+  addEventListener("scroll", () => {
+    hover(null);
+    tip.classList.remove("show");
+  }, { passive: true });
+
   addEventListener("pointermove", (event) => {
     if (event.pointerType === "touch") return;
     const object = componentAt(event);
-    if (object !== hovered) {
-      hovered?.scale.setScalar(1);
-      hovered = object;
-      hovered?.scale.setScalar(1.06);
-    }
+    hover(object);
     canvas.style.cursor = object ? "pointer" : "";
     tip.classList.toggle("show", Boolean(object));
     if (object) {
@@ -124,11 +142,13 @@ export function createScene({ canvas, labels, travel, reduceMotion, onNavigate, 
     }
   });
 
-  /* ---- Éléments de contenu <-> composants ---- */
+  /* ---- Éléments de contenu <-> composants ----
+     Survoler un élément du contenu allume son composant, y amène la liaison et la caméra.
+     (Le survol d'un composant sur la carte, lui, ne fait que l'allumer : voir hover.) */
   let highlighted = null;
   function highlight(key) {
     if (key === highlighted) return;
-    components.highlights[highlighted]?.(false);
+    if (highlighted !== hovered?.userData.key) components.highlights[highlighted]?.(false);
     highlighted = key;
     components.highlights[key]?.(true);
   }
@@ -140,6 +160,8 @@ export function createScene({ canvas, labels, travel, reduceMotion, onNavigate, 
   const fromTgt = new THREE.Vector3();
   const toPos = new THREE.Vector3();
   const toTgt = new THREE.Vector3();
+  const nudge = new THREE.Vector3();
+  const projected = new THREE.Vector3();
   let first = true;
   let last = performance.now();
   let signal = 0;
@@ -165,6 +187,14 @@ export function createScene({ canvas, labels, travel, reduceMotion, onNavigate, 
       tourPose(i + 1, camera.aspect, toPos, toTgt);
       toPos.lerpVectors(fromPos, toPos, f);
       toTgt.lerpVectors(fromTgt, toTgt, f);
+      // Un élément du contenu est survolé : la caméra se rapproche un peu de son composant.
+      const focus = components.anchors[highlighted];
+      if (focus) {
+        nudge.subVectors(focus, toTgt).setY(0).multiplyScalar(0.45);
+        toTgt.add(nudge);
+        toPos.add(nudge);
+        toPos.lerp(toTgt, 0.12);
+      }
       if (!reduceMotion) {
         // légère respiration de la caméra
         toPos.x += Math.sin(now / 2600) * 0.35;
@@ -189,6 +219,22 @@ export function createScene({ canvas, labels, travel, reduceMotion, onNavigate, 
 
     renderer.render(scene, camera);
     first = false;
+
+    // Où est, à l'écran, le composant de la section lue (ou l'élément survolé) ?
+    if (onLink) {
+      const stop = Math.round(t);
+      const key = components.anchors[highlighted] ? highlighted : null;
+      camera.updateMatrixWorld();
+      projected.copy(key ? components.anchors[key] : components.stopAnchors[stop]).project(camera);
+      const settled = Math.max(0, 1 - Math.abs(t - stop) / 0.18);
+      onLink({
+        x: ((projected.x + 1) / 2) * width,
+        y: ((1 - projected.y) / 2) * height,
+        stop,
+        key,
+        weight: freeView.active || projected.z > 1 ? 0 : settled,
+      });
+    }
   }
   requestAnimationFrame(frame);
 

@@ -1,16 +1,20 @@
-/* Palette et typographie : un circuit violet à finition or, sérigraphie crème. */
+/* Direction artistique « Cockpit » : vert épargne, étain, ambre des voyants.
+   Les couleurs de la carte 3D sont dans src/theme.js. */
 :root {
-  --deep: #120a26;   /* fond, hors de la carte */
-  --mask: #2a1856;   /* vernis épargne */
-  --copper: #4b2f8f; /* pistes sous le vernis */
-  --gold: #e6b450;   /* pastilles et piste du signal */
-  --silk: #f4efe4;   /* sérigraphie, texte */
-  --led: #6ff2c4;    /* état actif */
-  --muted: #c3b9dc;
-  --panel: rgba(20, 11, 44, 0.88);
-  --line: rgba(244, 239, 228, 0.16);
+  --bg: #0a1612;        /* nuit, autour de la carte */
+  --surface: #0e1e18;   /* panneaux : des écrans, fond plein */
+  --ink: #f1eee3;       /* sérigraphie : texte, titres */
+  --ink-2: #9db5a9;     /* sauge : texte secondaire, réticules */
+  --rule: #1e4a3b;      /* filets fins */
+  --rule-strong: #9db5a9;
+  --accent: #ffb000;    /* ambre : le signal et l'état actif, nulle part ailleurs */
+  --btn-bg: #ffb000;
+  --btn-ink: #0a1612;
+  --link-line: #c9d6cf;
+  --radius: 4px;
+  --bar-bg: rgba(10, 22, 18, 0.94);
 
-  --display: "Bricolage Grotesque", system-ui, sans-serif;
-  --body: "Instrument Sans", system-ui, sans-serif;
-  --mono: "Martian Mono", ui-monospace, monospace;
+  --display: "B612", system-ui, sans-serif;
+  --body: "B612", system-ui, sans-serif;
+  --mono: "B612 Mono", ui-monospace, monospace;
 }

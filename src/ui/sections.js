@@ -11,9 +11,9 @@ const heading = (i, t) =>
 
 function home(t, lang) {
   return `
+    <p class="kicker">${esc(t.kicker)}</p>
     <h1>Lorenzo<br>Baladier</h1>
-    <p class="role">${esc(t.role)}</p>
-    <p class="goal">${esc(t.goal)}</p>
+    <dl class="specs">${t.specs.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
     <div class="cta">
       <button class="btn" data-go="1">${esc(t.start)}</button>
       <button class="btn ghost" data-free="on">${esc(t.free.hero)}</button>
@@ -94,7 +94,7 @@ function contact(t, lang) {
 export function renderSections(t, lang) {
   document.documentElement.lang = lang;
   $("nav").innerHTML = SECTION_IDS.slice(1)
-    .map((id, i) => `<a href="#${id}" data-go="${i + 1}">${esc(t.nav[i + 1])}</a>`)
+    .map((id, i) => `<a href="#${id}" data-go="${i + 1}"><span class="nd">${DESIGNATORS[i + 1].split("–")[0]}</span>${esc(t.nav[i + 1])}</a>`)
     .join("");
   document
     .querySelectorAll(".langs button")

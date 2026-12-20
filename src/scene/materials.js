@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { COLORS } from "./layout.js";
+import { PALETTE } from "../theme.js";
 
 export const standard = (color, options = {}) =>
   new THREE.MeshStandardMaterial({ color, roughness: 0.5, metalness: 0.1, ...options });
@@ -7,10 +7,11 @@ export const standard = (color, options = {}) =>
 /** Matériaux partagés par tous les composants. */
 export function createMaterials() {
   return {
-    gold: standard(COLORS.gold, { metalness: 1, roughness: 0.28 }),
-    silver: standard(COLORS.silver, { metalness: 1, roughness: 0.22 }),
-    chip: standard(COLORS.chip, { roughness: 0.62 }),
-    dark: standard(0x0c0914, { roughness: 0.8 }),
+    // « metal » : finition des pastilles et de la piste (étain), « silver » : pattes et blindages
+    metal: standard(PALETTE.metal, { metalness: 1, roughness: 0.3 }),
+    silver: standard(PALETTE.pin, { metalness: 1, roughness: 0.22 }),
+    chip: standard(PALETTE.chip, { roughness: 0.62 }),
+    dark: standard(0x0c0c0c, { roughness: 0.8 }),
     white: standard(0xeeeae0, { roughness: 0.6 }),
   };
 }
