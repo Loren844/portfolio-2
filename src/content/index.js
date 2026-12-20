@@ -17,7 +17,6 @@ export const LINKS = {
   mail: "lobaladier@gmail.com",
   linkedin: "https://www.linkedin.com/in/lorenzo-baladier/",
   github: "https://github.com/Loren844",
-  site: "https://lorenzo-baladier.fr",
 };
 
 export const cvUrl = (lang) => `https://loren844.github.io/cv/${lang}.pdf`;
@@ -28,7 +27,7 @@ export const PROJECT_LINKS = [
   "https://github.com/Loren844/rust-chip-8",
   "https://github.com/Loren844/MotiOS",
   null,
-  "https://github.com/Loren844/portfolio",
+  "https://github.com/Loren844/portfolio-2",
   "https://github.com/Loren844/filrouge",
   "https://loren844.github.io/FISK/",
   "https://github.com/Loren844/LOTO-SAE",

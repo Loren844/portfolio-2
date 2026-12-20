@@ -82,7 +82,7 @@ const education = (t) =>
     .join("");
 
 function contact(t, lang) {
-  const [mail, linkedin, github, site] = t.contactLabels;
+  const [mail, linkedin, github] = t.contactLabels;
   return (
     heading(6, t) +
     `<p>${esc(t.contactIntro)}</p>
@@ -90,7 +90,6 @@ function contact(t, lang) {
       <li><span>${mail}</span><a href="mailto:${LINKS.mail}">${LINKS.mail}</a></li>
       <li><span>${linkedin}</span><a href="${LINKS.linkedin}" ${external}>linkedin.com/in/lorenzo-baladier</a></li>
       <li><span>${github}</span><a href="${LINKS.github}" ${external}>github.com/Loren844</a></li>
-      <li><span>${site}</span><a href="${LINKS.site}" ${external}>lorenzo-baladier.fr</a></li>
     </ul>
     <div class="cta">${mailButton(t)}<a class="btn ghost" href="${cvUrl(lang)}" ${external}>${esc(t.cv)}</a></div>`
   );

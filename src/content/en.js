@@ -6,7 +6,7 @@ export default {
   // Readouts on the home screen: [value, caption]
   stats: [
     ["4+ yrs", "of work-study, at ESI then Ampere (Renault Group)"],
-    ["SDV · ROS 2", "Software-defined vehicle and robotics"],
+    ["C, C++, Rust", "My everyday languages in embedded work"],
     ["FR · IT · EN", "Trilingual, TOEIC 955/990"],
   ],
   goal: "Looking for a full-time role in the Paris region, from September 2027.",
@@ -27,7 +27,7 @@ export default {
   about: [
     "I am Lorenzo Baladier, a final-year engineering student at Polytech Nice Sophia (IoT & CPS track) and an embedded & SDV software engineering apprentice at Ampere Software Technology (Renault Group).",
     "I work on the software-defined vehicle: bring-up on Raspberry Pi and Cuttlefish, service-oriented communication (SOME/IP, Protobuf), CI/CD and Rust tooling. During an internship in Vietnam (DNIIT), I built visual servoing for a SCARA robot arm with ROS 2, MoveIt 2 and YOLO.",
-    "Languages: Rust, C, C++, Python, Java. I am looking for a full-time role in Paris from September 2027 in embedded systems, automotive or robotics.",
+    "Languages: Rust, C, C++, Python, Java. I am drawn to embedded systems, automotive and robotics.",
   ],
   experience: [
     {
@@ -79,8 +79,8 @@ export default {
       text: "C#, SOAP/REST, ActiveMQ. Service-oriented route planner combining bike-sharing and routing APIs, with a caching proxy and asynchronous messaging. School project.",
     },
     {
-      title: "Interactive portfolio",
-      text: "A terminal-style portfolio available in French and English.",
+      title: "Circuit-board portfolio",
+      text: "JavaScript, three.js, 2026. This site: a guided 3D tour of a circuit board, where each component is a section.",
     },
     {
       title: "Android mobile app",
@@ -115,7 +115,7 @@ export default {
     },
   ],
   contactIntro: "You can reach me through any of the following.",
-  contactLabels: ["Email", "LinkedIn", "GitHub", "Website"],
+  contactLabels: ["Email", "LinkedIn", "GitHub"],
   free: {
     enter: "Free view",
     exit: "Guided tour",
