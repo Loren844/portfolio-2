@@ -1,8 +1,8 @@
 # portfolio-2
 
-Mon portfolio, sous la forme d'un circuit imprimé en 3D. Un signal part du connecteur d'alimentation et parcourt la piste dorée : chaque composant qu'il atteint ouvre une section.
+Mon portfolio, sous la forme d'un circuit imprimé en 3D. Un signal part du connecteur d'alimentation et parcourt la piste : chaque composant qu'il atteint ouvre une section.
 
-![Vue d'accueil du portfolio : le circuit imprimé violet et or](docs/visite.jpg)
+![Vue d'accueil du portfolio : le circuit imprimé vert et étain](docs/visite.jpg)
 
 Site en ligne : [lorenzo-baladier.fr](https://lorenzo-baladier.fr)
 
@@ -25,9 +25,9 @@ Deux façons de se déplacer :
 
 | Visite guidée | Vue libre |
 | --- | --- |
-| ![Section Projets, avec les huit LED](docs/projets.jpg) | ![Vue libre, carte entière](docs/vue-libre.jpg) |
+| ![Section Projets : le projet survolé est relié à sa LED](docs/projets.jpg) | ![Vue libre, carte entière](docs/vue-libre.jpg) |
 
-Deux directions artistiques sont disponibles, interface et carte 3D comprises : la **fiche technique** (papier, encre, vermillon) et le **cockpit** (vert épargne, étain, ambre). On passe de l'une à l'autre avec le sélecteur en bas à droite, ou avec `?theme=datasheet` / `?theme=cockpit` dans l'adresse ; les couleurs de chaque thème sont dans `src/theme.js` (3D) et `src/styles/tokens.css` (interface).
+La direction artistique, « Cockpit », traite le portfolio comme un tableau de bord embarqué : le vert d'un vrai circuit imprimé, une finition étain, l'ambre des voyants pour le signal et la police B612, dessinée pour les écrans de cockpit. Les panneaux sont reliés à leur composant par une piste dessinée par-dessus la page ; survoler un élément du contenu (un projet, une expérience) allume son composant et rapproche la caméra, et inversement. Les couleurs sont dans `src/theme.js` (carte 3D) et `src/styles/tokens.css` (interface).
 
 Le site est disponible en français et en anglais. Sans WebGL, le contenu reste entièrement lisible ; avec l'option système « réduire les animations », la caméra se déplace sans transition.
 
@@ -49,7 +49,7 @@ index.html              structure de la page
 src/
   main.js               point d'entrée : relie le contenu, l'interface et la scène
   i18n.js               langue courante
-  theme.js              direction artistique : thème choisi et couleurs de la 3D
+  theme.js              couleurs de la carte 3D
   content/              tout le contenu du portfolio
     index.js            liens, compétences, ordre des sections
     fr.js  en.js      textes par langue
@@ -62,7 +62,7 @@ src/
     index.js            assemblage, clics, boucle de rendu
     layout.js           dimensions, positions des composants, tracé de la piste
     board.js            circuit nu et sérigraphie (texture dessinée au canvas)
-    trace.js            piste dorée et signal
+    trace.js            piste du signal
     components.js       puces, LED, condensateurs, quartz, antenne
     tourCamera.js       cadrages de la visite guidée
     freeView.js         caméra de la vue libre

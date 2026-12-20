@@ -16,9 +16,7 @@
 
 .brand {
   font-family: var(--display);
-  font-weight: var(--display-weight);
-  font-stretch: var(--display-stretch);
-  text-transform: var(--display-case);
+  font-weight: 700;
   font-size: 1.05rem;
   color: var(--ink);
   text-decoration: none;
@@ -85,16 +83,11 @@ main { position: relative; z-index: 2; pointer-events: none; transition: opacity
 .panel, .intro {
   pointer-events: auto;
   width: min(31rem, 100%);
-  background: var(--surface);
-  border: 1px solid var(--rule-strong);
+  border: 1px solid var(--rule);
   border-radius: var(--radius);
   padding: 1.8rem 1.8rem 1.6rem;
   position: relative;
-}
-/* Cockpit : les panneaux sont des écrans, marqués par des réticules aux quatre coins. */
-[data-theme="cockpit"] .panel,
-[data-theme="cockpit"] .intro {
-  border-color: var(--rule);
+  /* Les panneaux sont des écrans, marqués par des réticules aux quatre coins. */
   --c: var(--rule-strong);
   background:
     linear-gradient(var(--c), var(--c)) 0 0 / 16px 1px no-repeat,
@@ -119,5 +112,8 @@ main { position: relative; z-index: 2; pointer-events: none; transition: opacity
   /* Sur mobile, le composant reste visible au-dessus du panneau. */
   .stop { align-items: flex-start; padding: 52vh 1rem 3rem; }
   .panel { padding: 1.4rem 1.25rem; }
-  .theme-switch { right: 0.6rem; bottom: 0.6rem; }
+}
+@media (max-width: 480px) {
+  /* Sur petit écran, la barre tient sur deux lignes : les réseaux restent dans la section Contact. */
+  .social-links { display: none; }
 }

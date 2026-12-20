@@ -1,4 +1,3 @@
-import { THEMES, THEME_ID } from "./theme.js";
 import "./styles/index.css";
 import { getLang, onLangChange, setLang, t } from "./i18n.js";
 import { renderSections } from "./ui/sections.js";
@@ -43,11 +42,6 @@ scene = createScene({
   onLink: drawLink,
 });
 
-// Sélecteur de direction artistique (aperçu des thèmes)
-const switcher = document.getElementById("theme-switch");
-switcher.innerHTML = Object.entries(THEMES)
-  .map(([id, { label }]) => `<a href="?theme=${id}" aria-current="${id === THEME_ID}">${label}</a>`)
-  .join("");
 
 if (!scene) {
   document.body.classList.add("no3d");

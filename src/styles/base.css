@@ -29,12 +29,7 @@ h1, h2, h3 {
   margin: 0;
   line-height: 1.08;
 }
-h1, h2 {
-  font-weight: var(--display-weight);
-  font-stretch: var(--display-stretch);
-  text-transform: var(--display-case);
-  letter-spacing: var(--display-tracking);
-}
+h1, h2 { font-weight: 700; letter-spacing: -0.02em; }
 h2 { font-size: clamp(2rem, 4vw, 2.7rem); line-height: 0.95; }
 h3 { font-family: var(--body); font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
 
@@ -62,7 +57,6 @@ h3 { font-family: var(--body); font-size: 1.05rem; font-weight: 700; line-height
 .btn:hover { color: var(--btn-ink); filter: brightness(1.15); }
 .btn.ghost { background: transparent; color: var(--ink); border-color: var(--rule-strong); }
 .btn.ghost:hover { color: var(--ink); border-color: var(--accent); filter: none; }
-[data-theme="datasheet"] .btn:not(.ghost)::after { content: " →"; }
 
 /* Étiquette qui suit le pointeur au survol d'un composant */
 #tip {
@@ -79,22 +73,6 @@ h3 { font-family: var(--body); font-size: 1.05rem; font-weight: 700; line-height
   transition: opacity 0.12s;
 }
 #tip.show { opacity: 1; }
-
-/* Choix de la direction artistique (aperçu) */
-.theme-switch {
-  position: fixed;
-  z-index: 6;
-  right: 1rem;
-  bottom: 1rem;
-  display: flex;
-  font: 500 0.72rem var(--mono);
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius);
-  background: var(--surface);
-  overflow: hidden;
-}
-.theme-switch a { padding: 0.4rem 0.7rem; color: var(--ink-2); text-decoration: none; }
-.theme-switch a[aria-current="true"] { background: var(--ink); color: var(--bg); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

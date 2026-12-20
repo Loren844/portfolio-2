@@ -82,18 +82,28 @@ export function createScene({ canvas, labels, travel, reduceMotion, onNavigate, 
   }
   const describe = (object) => ({ stop: object.userData.stop, project: object.userData.project });
 
+  /** Composant sous le pointeur : il grossit un peu, s'allume, et son élément dans le panneau aussi. */
+  function hover(object) {
+    if (object === hovered) return;
+    const before = hovered?.userData.key;
+    hovered?.scale.setScalar(1);
+    if (before && before !== highlighted) components.highlights[before]?.(false);
+    hovered = object;
+    hovered?.scale.setScalar(1.06);
+    const key = object?.userData.key ?? null;
+    components.highlights[key]?.(true);
+    onHover?.(key);
+  }
+  // Pendant le défilement, la carte bouge sous le pointeur : le survol ne vaut plus.
+  addEventListener("scroll", () => {
+    hover(null);
+    tip.classList.remove("show");
+  }, { passive: true });
+
   addEventListener("pointermove", (event) => {
     if (event.pointerType === "touch") return;
     const object = componentAt(event);
-    if (object !== hovered) {
-      hovered?.scale.setScalar(1);
-      hovered = object;
-      hovered?.scale.setScalar(1.06);
-      // Le composant survolé s'allume, et son élément dans le panneau aussi.
-      const key = object?.userData.key ?? null;
-      highlight(key);
-      onHover?.(key);
-    }
+    hover(object);
     canvas.style.cursor = object ? "pointer" : "";
     tip.classList.toggle("show", Boolean(object));
     if (object) {
@@ -132,11 +142,13 @@ export function createScene({ canvas, labels, travel, reduceMotion, onNavigate, 
     }
   });
 
-  /* ---- Éléments de contenu <-> composants ---- */
+  /* ---- Éléments de contenu <-> composants ----
+     Survoler un élément du contenu allume son composant, y amène la liaison et la caméra.
+     (Le survol d'un composant sur la carte, lui, ne fait que l'allumer : voir hover.) */
   let highlighted = null;
   function highlight(key) {
     if (key === highlighted) return;
-    components.highlights[highlighted]?.(false);
+    if (highlighted !== hovered?.userData.key) components.highlights[highlighted]?.(false);
     highlighted = key;
     components.highlights[key]?.(true);
   }

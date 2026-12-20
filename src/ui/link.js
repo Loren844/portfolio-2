@@ -59,7 +59,8 @@ export function drawLink({ x, y, stop, key, weight }) {
   const vh = innerHeight;
   let d = null;
   let s = null;
-  if (box && weight > 0 && box.bottom > 80 && box.top < vh - 40) {
+  // Pas de liaison sur l'accueil : la fiche se suffit, et J1 est trop près du bord.
+  if (stop > 0 && box && weight > 0 && box.bottom > 80 && box.top < vh - 40) {
     if (innerWidth > 820) {
       s = { x: box.right, y: Math.min(Math.max(box.top + 60, 96), box.bottom - 24, vh - 60) };
       d = route(s, { x, y }, "x");

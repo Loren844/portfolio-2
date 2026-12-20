@@ -1,39 +1,13 @@
-/* Jetons des deux directions artistiques. Chaque thème remplit les mêmes rôles. */
-
-/* 01 · Fiche technique : papier, encre noire, un seul accent vermillon pour le signal. */
-:root,
-[data-theme="datasheet"] {
-  --bg: #efede7;        /* fond, papier */
-  --surface: #f4f3ef;   /* panneaux */
-  --ink: #141414;       /* texte, titres */
-  --ink-2: #5e5d59;     /* texte secondaire */
-  --rule: #cfcbc2;      /* filets fins */
-  --rule-strong: #141414;
-  --accent: #e2431a;    /* le signal : piste, état actif. Jamais en texte courant */
-  --btn-bg: #141414;
-  --btn-ink: #efede7;
-  --link-line: #141414;
-  --radius: 0;
-  --bar-bg: rgba(239, 237, 231, 0.94);
-
-  --display: "Archivo", system-ui, sans-serif;
-  --display-stretch: 72%;
-  --display-weight: 800;
-  --display-case: uppercase;
-  --display-tracking: -0.005em;
-  --body: "Archivo", system-ui, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, monospace;
-}
-
-/* 03 · Cockpit : vert épargne, étain, ambre des voyants. */
-[data-theme="cockpit"] {
-  --bg: #0a1612;
-  --surface: #0e1e18;
-  --ink: #f1eee3;
-  --ink-2: #9db5a9;
-  --rule: #1e4a3b;
+/* Direction artistique « Cockpit » : vert épargne, étain, ambre des voyants.
+   Les couleurs de la carte 3D sont dans src/theme.js. */
+:root {
+  --bg: #0a1612;        /* nuit, autour de la carte */
+  --surface: #0e1e18;   /* panneaux : des écrans, fond plein */
+  --ink: #f1eee3;       /* sérigraphie : texte, titres */
+  --ink-2: #9db5a9;     /* sauge : texte secondaire, réticules */
+  --rule: #1e4a3b;      /* filets fins */
   --rule-strong: #9db5a9;
-  --accent: #ffb000;
+  --accent: #ffb000;    /* ambre : le signal et l'état actif, nulle part ailleurs */
   --btn-bg: #ffb000;
   --btn-ink: #0a1612;
   --link-line: #c9d6cf;
@@ -41,10 +15,6 @@
   --bar-bg: rgba(10, 22, 18, 0.94);
 
   --display: "B612", system-ui, sans-serif;
-  --display-stretch: 100%;
-  --display-weight: 700;
-  --display-case: none;
-  --display-tracking: -0.02em;
   --body: "B612", system-ui, sans-serif;
   --mono: "B612 Mono", ui-monospace, monospace;
 }
