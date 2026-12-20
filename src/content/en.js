@@ -5,9 +5,9 @@ export default {
   role: "Embedded software engineer",
   // Readouts on the home screen: [value, caption]
   stats: [
-    ["4+ yrs", "of work-study, at ESI then Ampere (Renault Group)"],
-    ["C, C++, Rust", "My everyday languages in embedded work"],
-    ["FR · IT · EN", "Trilingual, TOEIC 955/990"],
+    ["4+ yrs", "Work-study"],
+    ["C, C++, Rust", "Embedded languages"],
+    ["FR · IT · EN", "Spoken languages"],
   ],
   goal: "Looking for a full-time role in the Paris region, from September 2027.",
   contact: "Contact me",

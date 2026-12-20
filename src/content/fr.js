@@ -5,9 +5,9 @@ export default {
   role: "Ingénieur logiciel embarqué",
   // Relevés de l'accueil : [valeur, légende]
   stats: [
-    ["4+ ans", "en alternance, chez ESI puis Ampere (Groupe Renault)"],
-    ["C, C++, Rust", "Les langages de mon quotidien en embarqué"],
-    ["FR · IT · EN", "Trilingue, TOEIC 955/990"],
+    ["4+ ans", "En alternance"],
+    ["C, C++, Rust", "Langages embarqués"],
+    ["FR · IT · EN", "Langues parlées"],
   ],
   goal: "Recherche un CDI en région parisienne, dès septembre 2027.",
   contact: "Me contacter",
