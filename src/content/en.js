@@ -64,35 +64,35 @@ export default {
   projects: [
     {
       title: "SCARA robot visual servoing",
-      text: "ROS 2, YOLO, MoveIt 2. DNIIT internship, 2026.",
+      text: "ROS 2, MoveIt 2, YOLO, MATLAB. Camera-guided picking of moving objects, from simulation to the real robot. DNIIT internship, 2026.",
+    },
+    {
+      title: "ORCAS",
+      text: "Rust, Modbus TCP, MQTT, Docker. Aquarium tank monitoring with a digital twin; tank controller written in Rust. Polytech project, 2026, in progress.",
+    },
+    {
+      title: "trafficBot",
+      text: "ROS 2, Gazebo, Raspberry Pi 4. A TurtleBot3 follows a track and obeys road signs, tested in simulation then on the robot. Polytech project, 2026, in progress.",
+    },
+    {
+      title: "Embedded sign detection",
+      text: "TFLite INT8, ONNX, Hailo. The trafficBot model, optimized and measured on Raspberry Pi 4 and 5: inference time and power draw. Edge AI course, 2026, in progress.",
+    },
+    {
+      title: "ADE",
+      text: "FreeRTOS, I2C, MQTT, C. A defusal game: an Arduino bomb linked to a Raspberry Pi gateway. Embedded OS course, 2026, in progress.",
+    },
+    {
+      title: "Ipse",
+      text: "Rust, MCP. Desktop app (Windows, macOS, Linux) that keeps an AI's memory in local files; published releases and continuous integration. Personal project, 2026.",
     },
     {
       title: "CHIP-8 emulator in Rust",
       text: "Rust, SDL2, 2025. Fetch-decode-execute loop, memory, registers, timers, display and keypad.",
     },
     {
-      title: "MotiOS",
-      text: "iOS assistant for Pokémon GO: OCR and IV computation.",
-    },
-    {
-      title: "Go-Biking",
-      text: "C#, SOAP/REST, ActiveMQ. Service-oriented route planner combining bike-sharing and routing APIs, with a caching proxy and asynchronous messaging. School project.",
-    },
-    {
-      title: "Circuit-board portfolio",
-      text: "JavaScript, three.js, 2026. This site: a guided 3D tour of a circuit board, where each component is a section.",
-    },
-    {
-      title: "Android mobile app",
-      text: "Java. CS Bachelor, semester 4.",
-    },
-    {
-      title: "FISK",
-      text: "Java game, a Risk variant. CS Bachelor, semester 2.",
-    },
-    {
-      title: "Bingo game in C",
-      text: "CS Bachelor, semester 1.",
+      title: "OpenPiston",
+      text: "TypeScript, React, Docker. Self-hosted dashboard to track a job search from a Git repository. Personal project, 2026.",
     },
   ],
   skillGroups: ["Languages", "Embedded and automotive", "Robotics and vision", "Tools", "Spoken languages"],

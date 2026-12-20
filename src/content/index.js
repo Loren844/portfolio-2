@@ -24,13 +24,13 @@ export const cvUrl = (lang) => `https://loren844.github.io/cv/${lang}.pdf`;
 // Même ordre que `projects` dans les fichiers de langue (null = pas de lien public).
 export const PROJECT_LINKS = [
   "https://github.com/Loren844/scara-visual-servoing",
+  "https://github.com/Loren844/ORCAS",
+  "https://github.com/MatveiMKS/trafficBot",
+  "https://github.com/Loren844/trafficbot-model",
+  "https://github.com/MariusPisto/ade",
+  "https://github.com/Loren844/ipse",
   "https://github.com/Loren844/rust-chip-8",
-  "https://github.com/Loren844/MotiOS",
-  null,
-  "https://github.com/Loren844/portfolio-2",
-  "https://github.com/Loren844/filrouge",
-  "https://loren844.github.io/FISK/",
-  "https://github.com/Loren844/LOTO-SAE",
+  "https://github.com/Loren844/openpiston",
 ];
 
 // Même ordre que `skillGroups` ; le dernier groupe (langues parlées) vient des fichiers de langue.

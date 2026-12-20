@@ -64,35 +64,35 @@ export default {
   projects: [
     {
       title: "Asservissement visuel d'un robot SCARA",
-      text: "ROS 2, YOLO, MoveIt 2. Stage DNIIT, 2026.",
+      text: "ROS 2, MoveIt 2, YOLO, MATLAB. Saisie d'objets en mouvement guidée par caméra, de la simulation au robot réel. Stage DNIIT, 2026.",
+    },
+    {
+      title: "ORCAS",
+      text: "Rust, Modbus TCP, MQTT, Docker. Supervision des bassins d'un aquarium avec jumeau numérique ; contrôleur de bassin écrit en Rust. Projet Polytech, 2026, en cours.",
+    },
+    {
+      title: "trafficBot",
+      text: "ROS 2, Gazebo, Raspberry Pi 4. Un TurtleBot3 suit un circuit et respecte la signalisation, testé en simulation puis sur le robot. Projet Polytech, 2026, en cours.",
+    },
+    {
+      title: "Détection embarquée des panneaux",
+      text: "TFLite INT8, ONNX, Hailo. Modèle du trafficBot optimisé et mesuré sur Raspberry Pi 4 et 5 : temps d'inférence et consommation. Cours Edge AI, 2026, en cours.",
+    },
+    {
+      title: "ADE",
+      text: "FreeRTOS, I2C, MQTT, C. Jeu de désamorçage : une bombe sur Arduino, reliée à une passerelle Raspberry Pi. Cours OS embarqués, 2026, en cours.",
+    },
+    {
+      title: "Ipse",
+      text: "Rust, MCP. Application de bureau (Windows, macOS, Linux) qui garde la mémoire d'une IA dans des fichiers locaux ; versions publiées et intégration continue. Projet personnel, 2026.",
     },
     {
       title: "Émulateur CHIP-8 en Rust",
       text: "Rust, SDL2, 2025. Boucle fetch-decode-execute, mémoire, registres, timers, affichage et clavier.",
     },
     {
-      title: "MotiOS",
-      text: "Assistant iOS pour Pokémon GO : OCR et calcul d'IV.",
-    },
-    {
-      title: "Go-Biking",
-      text: "C#, SOAP/REST, ActiveMQ. Calculateur d'itinéraires orienté services, combinant API de vélos en libre-service et de routage, avec proxy de cache et messagerie asynchrone. Projet d'école.",
-    },
-    {
-      title: "Portfolio en circuit imprimé",
-      text: "JavaScript, three.js, 2026. Ce site : une visite guidée en 3D d'une carte électronique, dont chaque composant est une section.",
-    },
-    {
-      title: "Application mobile Android",
-      text: "Java. BUT Informatique, semestre 4.",
-    },
-    {
-      title: "FISK",
-      text: "Jeu en Java, variante de Risk. BUT Informatique, semestre 2.",
-    },
-    {
-      title: "Jeu de loto en C",
-      text: "BUT Informatique, semestre 1.",
+      title: "OpenPiston",
+      text: "TypeScript, React, Docker. Tableau de bord auto-hébergé pour suivre une recherche d'emploi à partir d'un dépôt Git. Projet personnel, 2026.",
     },
   ],
   skillGroups: ["Langages", "Embarqué et automobile", "Robotique et vision", "Outils", "Langues"],
